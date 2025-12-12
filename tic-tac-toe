@@ -1,0 +1,123 @@
+#include<iostream>
+using namespace std;
+char cur_mark;
+int cur_player;
+char board[3][3]={{'1','2','3'},{'4','5','6'},{'7','8','9'}};
+
+
+int won()
+{
+	if(board[0][0]==board[1][1]and board[1][1]==board[2][2])
+	{
+		return (board[0][0]=='x')?1:2;
+	}
+	if(board[0][2]==board[1][1]and board[1][1]==board[2][0])
+	{
+		return (board[0][2]=='x')?1:2;
+	}
+	for(int i=0;i<3;i++)
+	{
+		if(board[i][0]==board[i][1] and board[i][1]==board[i][2])
+		return (board[i][0]=='x')?1:2;
+	}
+	for(int j=0;j<3;j++)
+	{
+		if(board[j][0]==board[j][1] and board[j][1]==board[j][2])
+		return (board[0][j]=='x')?1:2;
+	}
+	
+	return 0; // no winner yet
+}
+
+void drawboard()
+{
+	cout<<board[0][0]<<" | "<<board[0][1]<<" | "<<board[0][2];
+	cout<<"\n__ __ __"<<endl;
+		cout<<board[1][0]<<" | "<<board[1][1]<<" | "<<board[1][2];
+	cout<<"\n__ __ __"<<endl;
+		cout<<board[2][0]<<" | "<<board[2][1]<<" | "<<board[2][2];
+	cout<<endl;
+}
+
+
+bool pos_marked(int slot)
+{
+	int r=(slot-1)/3;
+	int c=(slot-1)%3;
+	if(board[r][c]!='x' and board[r][c]!='o')
+	{
+		board[r][c]=cur_mark;
+		return true;
+	}
+	return false;
+}
+
+void game()
+{
+	char ch;
+	cout<<"please enter your choice (x|o) : "<<endl;
+	cin>>ch;
+	cur_mark=ch;
+	cur_player=1;
+	char mark1=ch;
+	char mark2=ch=='x'?'o':'x';
+	drawboard();
+	int f=0;
+	
+	
+	for(int i=0;i<9;i++)
+	{
+		int mark;
+		cout<<"this is "<<cur_player<<"'s chance : ";
+		cin>>mark;
+		if(mark>9 or mark<1)
+		{
+			cout<<"try again ";
+			i--;
+			continue;
+		}
+		if(!(pos_marked(mark)))
+		{
+			cout<<"try again "<<endl;
+			i--;
+			continue;
+		}
+		
+		drawboard();
+		
+		int winner=won();
+		if(winner==1)
+		{
+			cout<<"player 1 is winner \n";
+			f=1;
+			break;
+		}
+		else if(winner==2)
+		{
+			cout<<"player 2 is winner \n";
+			f=1;
+			break;
+		}
+		
+		//switch to another player alternatively
+		if(cur_player==1)
+		{
+			cur_player=2;
+			cur_mark=mark2;
+		}
+		else
+		{
+			cur_player=1;
+			cur_mark=mark1;
+		}
+
+	}
+	if(f==0)
+	cout<<"it's tie"<<endl;
+}
+
+int main()
+{
+	game();
+return 0;
+}
